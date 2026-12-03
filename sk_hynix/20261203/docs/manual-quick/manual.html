@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>SKHynixRecApp 설치·사용 안내</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; color: #1d2330; font-size: 10.2pt; line-height: 1.55; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 2mm; letter-spacing: -0.3px; }
+  .sub { color: #5a6475; font-size: 9.5pt; margin-bottom: 5mm; }
+  h2 { font-size: 13pt; margin: 6mm 0 2.5mm; padding: 1.6mm 3mm; background: #1f2633; color: #fff; border-radius: 1.5mm; break-after: avoid; }
+  h2 .n { display: inline-block; width: 6mm; height: 6mm; line-height: 6mm; text-align: center; border-radius: 50%; background: #f5a524; color: #1f2633; font-size: 10pt; margin-right: 2mm; }
+  h3 { font-size: 10.8pt; margin: 3.5mm 0 1.5mm; break-after: avoid; }
+  p { margin: 1mm 0; }
+  ol, ul { margin: 1mm 0 1mm 5mm; padding-left: 3mm; }
+  li { margin: 0.6mm 0; }
+  .flow { display: flex; flex-wrap: wrap; gap: 1.5mm; align-items: center; font-size: 9.3pt; margin: 2mm 0 1mm; }
+  .flow span { background: #eef2f8; border: 1px solid #d3dbe8; border-radius: 1.2mm; padding: 0.8mm 2.2mm; }
+  .flow b { color: #8a94a6; font-weight: normal; }
+  .box { border: 1px solid #d3dbe8; background: #f6f8fb; border-radius: 1.5mm; padding: 2.5mm 3.5mm; margin: 2mm 0; break-inside: avoid; }
+  .warn { border-color: #f1c27d; background: #fff8ec; }
+  .box h4 { margin: 0 0 1mm; font-size: 10pt; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0; font-size: 9.3pt; break-inside: avoid; }
+  th, td { border: 1px solid #d3dbe8; padding: 1.3mm 2mm; text-align: left; vertical-align: top; }
+  th { background: #eef2f8; font-weight: 600; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 2mm 0; }
+  .shots.one { grid-template-columns: 1fr; width: 70%; margin-left: auto; margin-right: auto; }
+  figure { margin: 0; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #d3dbe8; border-radius: 1.2mm; display: block; }
+  figcaption { font-size: 8.5pt; color: #5a6475; margin-top: 0.8mm; }
+  .key { display: inline-block; border: 1px solid #b8c2d3; border-radius: 1mm; padding: 0 1.4mm; background: #fff; font-size: 9pt; }
+  .page-break { break-before: page; }
+  .contact td:first-child { width: 28%; background: #f6f8fb; }
+  .blank { color: #a0a8b6; }
+  footer { margin-top: 5mm; font-size: 8.5pt; color: #8a94a6; text-align: center; }
+</style>
+</head>
+<body>
+
+<h1>SKHynixRecApp (PC 녹음 앱) 설치·사용 안내</h1>
+<div class="sub">시범 사용판 · 2026-11 · AI 회의록 개발 서버용</div>
+
+<p>PC 녹음 앱은 화상회의·대면 회의를 녹음해 <b>AI 회의록 서버</b>로 올리는 프로그램입니다. 올린 녹음은 서버에서 음성 인식과 요약을 거쳐 <b>AI 회의록 웹</b>에서 확인합니다.</p>
+
+<div class="flow">
+  <span>AM-Tray 설치</span><b>→</b><span>앱 설치</span><b>→</b><span>로그인</span><b>→</b><span>마이크 테스트</span><b>→</b><span>녹음</span><b>→</b><span>업로드</span><b>→</b><span>웹에서 확인</span>
+</div>
+
+<div class="box warn">
+  <h4>⚠️ 시범 사용판 안내</h4>
+  <ul>
+    <li>이 앱은 <b>개발 서버</b>에 연결됩니다. 녹음·회의록이 개발 서버에 저장되며, 시범 기간 중 <b>지워질 수 있습니다.</b> 중요한 회의는 기존 방식도 함께 사용해 주세요.</li>
+    <li>사용 전에 <b>AI 회의록 개발 웹에 한 번 로그인</b>하고 <b>약관에 동의</b>해 두어야 앱 로그인이 됩니다.</li>
+  </ul>
+</div>
+
+<h2><span class="n">0</span>준비</h2>
+<table>
+  <tr><th style="width:32%">받은 파일</th><th>설명</th></tr>
+  <tr><td>AM-Tray 설치 파일</td><td>사내 통합 SSO 프로그램. 이미 설치되어 있으면 건너뜁니다.</td></tr>
+  <tr><td><code>SKHynixRecApp-Setup-….exe</code></td><td>PC 녹음 앱 설치 파일</td></tr>
+  <tr><td>이 안내서 (PDF)</td><td></td></tr>
+</table>
+<p>필요 환경: Windows 10 / 11, 사내망, 마이크(대면 회의 녹음 시)</p>
+
+<h2><span class="n">1</span>AM-Tray 설치</h2>
+<ol>
+  <li>받은 <b>AM-Tray 설치 파일</b>을 실행하고 안내에 따라 설치를 마칩니다.</li>
+  <li>설치가 끝나면 작업 표시줄 오른쪽 아래(알림 영역)에 <b>AM-Tray 아이콘</b>(파란 동그라미 안의 흰 "A")이 생깁니다. 안 보이면 <span class="key">^</span>(숨겨진 아이콘)을 눌러 봅니다.</li>
+  <li>AM-Tray 에 사내 계정으로 <b>로그인</b>해 둡니다. (로그인해 두면 앱이 자동으로 로그인됩니다)</li>
+</ol>
+<div class="shots one">
+  <figure><img src="../manual/img/02-1_amtray-icon.png"><figcaption>알림 영역의 AM-Tray 아이콘 (예시 그림)</figcaption></figure>
+</div>
+
+<h2 class="page-break"><span class="n">2</span>앱 설치</h2>
+<ol>
+  <li><code>SKHynixRecApp-Setup-….exe</code> 를 실행합니다.</li>
+  <li>Windows SmartScreen 이나 백신 경고가 뜨면 <span class="key">추가 정보</span> → <span class="key">실행</span> 을 누릅니다.</li>
+  <li>설치 위치는 기본값 그대로 두어도 됩니다. 설치가 끝나면 바탕화면·시작 메뉴에 <b>SKHynixRecApp</b> 바로가기가 생깁니다.</li>
+</ol>
+<ul>
+  <li>앱은 <b>한 번에 하나만</b> 실행됩니다. 이미 켜져 있으면 기존 창이 앞으로 나옵니다.</li>
+  <li>새 버전이 나오면 앱을 켤 때 <b>자동으로 업데이트</b>됩니다.</li>
+</ul>
+
+<h2><span class="n">3</span>로그인</h2>
+<p>로그인은 <b>AM-Tray(사내 통합 SSO)</b>로 합니다. 앱에서 아이디·비밀번호를 입력하지 않습니다.</p>
+<table>
+  <tr><th style="width:38%">상황</th><th>하는 일</th></tr>
+  <tr><td>AM-Tray 에 이미 로그인됨</td><td>앱을 켜기만 하면 <b>자동 로그인</b></td></tr>
+  <tr><td>"AM-Tray 통합 SSO 로그인을 진행해 주세요"</td><td><span class="key">AM-Tray 로그인</span> → 브라우저에서 로그인 → 몇 초 안에 앱이 <b>자동으로 넘어갑니다</b> (안 넘어가면 앱 창을 누르거나 <span class="key">다시 확인</span>)</td></tr>
+</table>
+<div class="shots">
+  <figure><img src="../manual/img/02-2_auto-login.png"><figcaption>AM-Tray 로그인 상태면 자동으로 넘어감</figcaption></figure>
+  <figure><img src="../manual/img/02-3_need-login.png"><figcaption>AM-Tray 미로그인 → [AM-Tray 로그인]</figcaption></figure>
+</div>
+
+<h3>이런 안내가 뜨면</h3>
+<table>
+  <tr><th style="width:38%">안내</th><th>하는 일</th></tr>
+  <tr><td>AM-Tray 설치 필요</td><td>1장대로 AM-Tray 를 설치·로그인한 뒤 앱을 다시 실행</td></tr>
+  <tr><td>약관 동의 안내</td><td>안내의 링크(AI 회의록 웹)에서 약관에 동의한 뒤 다시 로그인</td></tr>
+  <tr><td>접근 권한 없음 등 (코드 표시)</td><td>화면의 문구와 <b>코드</b>를 적어 담당자에게 문의</td></tr>
+  <tr><td>로그인 뒤 브라우저에 알 수 없는 글자가 보임</td><td>그 브라우저 창은 닫아도 됩니다. 앱은 자동으로 넘어갑니다</td></tr>
+  <tr><td>로그인이 만료되었습니다</td><td><span class="key">다시 로그인</span>. 녹음 중이면 녹음은 끊기지 않고, 끝난 뒤 안내</td></tr>
+</table>
+
+<h2 class="page-break"><span class="n">4</span>녹음 준비 (마이크 테스트)</h2>
+<ol>
+  <li><b>녹음 대상</b>을 고릅니다.
+    <table>
+      <tr><th style="width:32%">녹음 대상</th><th>녹음되는 소리</th><th style="width:30%">알맞은 회의</th></tr>
+      <tr><td><b>회의 소리만 (상대방)</b> · 기본</td><td>PC 에서 나오는 소리 (내 목소리 제외)</td><td>화상회의 (Teams·Zoom 등)</td></tr>
+      <tr><td><b>내 목소리만</b></td><td>마이크 소리</td><td>회의실 대면 회의</td></tr>
+    </table>
+  </li>
+  <li>마이크·출력 장치를 확인합니다. <b>파란 막대</b> = 마이크, <b>노란 막대</b> = PC 소리(상대방). 막대가 움직이면 정상입니다.</li>
+  <li>"녹음 전 확인해주세요." 내용을 읽고 <span class="key">위 내용을 확인했습니다.</span> 를 체크 → 빨간 <b>녹음 버튼</b>을 누르면 녹음이 시작됩니다.</li>
+</ol>
+<div class="shots one">
+  <figure><img src="../manual/img/03-3_agree-start.png"><figcaption>체크하면 녹음 버튼이 켜짐 (최대 3시간)</figcaption></figure>
+</div>
+<p style="font-size:9.2pt;color:#5a6475">※ 참석자에게 녹음 동의를 받아 주세요. "회의 소리만"은 화상회의 앱 소리가 이 PC 스피커(출력 장치)로 나오고 있어야 녹음됩니다.</p>
+
+<h2 class="page-break"><span class="n">5</span>녹음 중</h2>
+<div class="shots">
+  <figure><img src="../manual/img/05-1_recording.png"><figcaption>녹음 화면 — 진행 시간·남은 시간·파형</figcaption></figure>
+  <figure><img src="../manual/img/05-6_mini-mode.png"><figcaption>미니 모드 — 작게 띄워 두고 다른 작업</figcaption></figure>
+</div>
+<table>
+  <tr><th style="width:30%">기능</th><th>방법</th></tr>
+  <tr><td>일시정지 / 재개</td><td>가운데 버튼</td></tr>
+  <tr><td>음소거</td><td>마이크·스피커 아이콘</td></tr>
+  <tr><td>항상 위</td><td>오른쪽 위 핀 아이콘</td></tr>
+  <tr><td>미니 모드</td><td>오른쪽 위 축소 아이콘 → 되돌릴 땐 <span class="key">확대</span></td></tr>
+  <tr><td>녹음 취소</td><td><span class="key">녹음 취소</span> → 확인 (파일이 <b>삭제</b>되며 복구 불가)</td></tr>
+</table>
+<ul>
+  <li>최대 <b>3시간</b>. 3시간이 되면 자동 종료 후 업로드 여부를 묻습니다.</li>
+  <li>소리가 들어오지 않으면 안내 문구가 빨갛게 바뀝니다. 장치·음소거를 확인하세요.</li>
+  <li>마이크가 빠지거나 저장 공간이 부족하면 안내 후 녹음을 마칩니다. 그때까지 녹음한 부분은 올릴 수 있습니다.</li>
+</ul>
+
+<h2 class="page-break"><span class="n">6</span>녹음 종료와 업로드</h2>
+<ol>
+  <li><span class="key">녹음 종료</span> → "파일을 업로드 할까요?" 에서 <span class="key">확인</span></li>
+  <li><b>AI 요약 준비하기</b> 창에서 제목(선택)·요약 언어·발화자 수·템플릿을 고르고 <span class="key">AI요약 시작</span></li>
+  <li>업로드가 끝날 때까지 <b>앱을 끄지 마세요.</b> 끝나면 결과는 <b>AI 회의록 웹</b>에서 확인합니다.</li>
+</ol>
+<div class="shots">
+  <figure><img src="../manual/img/06-2_summarize.png"><figcaption>AI 요약 준비하기</figcaption></figure>
+  <figure><img src="../manual/img/06-4_upload-done.png"><figcaption>업로드 완료</figcaption></figure>
+</div>
+<h3>업로드에 실패했을 때</h3>
+<p>녹음 화면 오른쪽 위 <b>파일 아이콘</b>(업로드 리스트) → 실패한 항목의 <span class="key">재시도</span>. 실패한 녹음은 PC 에 남아 있으니 다시 올릴 수 있습니다.</p>
+<div class="shots one">
+  <figure><img src="../manual/img/06-5_upload-list.png"><figcaption>업로드 리스트 — 재시도 / 삭제</figcaption></figure>
+</div>
+
+<h2 class="page-break"><span class="n">7</span>설정 메뉴 · 로그아웃</h2>
+<p>녹음 화면 왼쪽 위 <b>톱니바퀴</b>를 누릅니다.</p>
+<div class="shots one">
+  <figure><img src="../manual/img/07-1_menu.png"><figcaption>설정 메뉴</figcaption></figure>
+</div>
+<table>
+  <tr><th style="width:24%">메뉴</th><th>설명</th></tr>
+  <tr><td>항상 위 / 음소거</td><td>켜기 / 끄기</td></tr>
+  <tr><td>언어</td><td>한국어 / English</td></tr>
+  <tr><td>장치 변경</td><td>마이크 테스트 화면으로 돌아가 장치를 다시 고름</td></tr>
+  <tr><td>로그아웃</td><td>이 앱에서만 로그아웃합니다(AM-Tray 는 그대로). 로그인 화면에 <b>"로그아웃되었습니다"</b>가 뜨고, 다시 쓰려면 <span class="key">로그인</span>을 누릅니다.</td></tr>
+  <tr><td>버전 정보 / 앱 종료</td><td></td></tr>
+</table>
+<p style="font-size:9.2pt;color:#5a6475">※ 녹음 중에는 언어 변경·장치 변경·로그아웃을 할 수 없습니다. 업로드 중에는 로그아웃을 할 수 없습니다.</p>
+
+<h2><span class="n">8</span>문제가 생기면</h2>
+<p>아래를 적어서 문의해 주세요. (화면 문구와 코드가 원인을 찾는 데 가장 도움이 됩니다)</p>
+<ul>
+  <li>일어난 <b>날짜·시각</b></li>
+  <li>화면에 뜬 <b>문구와 코드</b> (예: "코드 503032")</li>
+  <li>하던 일 (로그인 / 녹음 / 업로드 등)</li>
+</ul>
+<table class="contact">
+  <tr><td>문의</td><td class="blank">(담당자 이름 · 연락처)</td></tr>
+</table>
+
+<footer>SKHynixRecApp 시범 사용판 안내 · 화면은 예시이며 이름·장치 이름·회의명은 예시 값입니다.</footer>
+</body>
+</html>
