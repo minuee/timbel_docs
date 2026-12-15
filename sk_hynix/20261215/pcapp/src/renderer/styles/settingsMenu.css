@@ -1,0 +1,140 @@
+/* 설정(톱니바퀴) 메뉴 — 녹음 화면·마이크 테스트 화면 공용 (12-01 recordingWindow.css 에서 옮김) */
+
+/* 설정 메뉴 */
+.settings-menu {
+  position: absolute;
+  /* 글자 길이에 맞춰 넓어진다(영어·일본어). 창 밖으로 나가면 recording.js positionMenu 가 안쪽으로 당긴다 */
+  min-width: 138px;
+  white-space: nowrap;
+  padding: 3px;
+  background: #19191a;
+  border: 1px solid #19191a;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  z-index: 9999;
+}
+.settings-menu[hidden] {
+  display: none;
+}
+.settings-menu .menu-item {
+  width: 100%;
+  text-align: left;
+  padding: 6px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: #a9afb3;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+.settings-menu .menu-item:hover {
+  background: #292a2b;
+}
+/* display:flex 가 hidden 속성을 이기므로 따로 숨긴다(언어 메뉴: MULTI_LANG_ENABLED 가 false 면 숨김) */
+.settings-menu .menu-item[hidden] {
+  display: none;
+}
+
+
+/* settings-menu 개선: 우측 화살표/우측 텍스트 정렬 */
+.settings-menu .menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  position: relative;
+}
+
+/* 1뎁스 메뉴의 현재 상태 꼬리표(켜짐/꺼짐/일부) — 화살표 바로 앞 */
+.settings-menu .menu-state {
+  margin-left: auto;
+  font-size: 12px;
+  color: #6c7277;
+}
+.settings-menu .menu-state.on {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* 서브메뉴 보유 항목 우측 화살표 표시 */
+.settings-menu #alwaysOnTab::after,
+.settings-menu #muteTab::after,
+.settings-menu #languageTab::after {
+  content: '\203A'; /* › */
+  color: #6c7277;
+  font-size: 16px;
+  line-height: 1;
+  margin-left: 10px;
+}
+
+/* 버전 텍스트 우측 정렬/톤 다운 */
+/* 버전 정보: "버전 정보" 아래에 앱 / 헬퍼 두 줄 */
+.settings-menu #versionInfoTab {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  cursor: default;
+}
+.version-lines {
+  display: flex;
+  flex-direction: column;
+  color: #c0c5c9;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* 세부 설정 패널 (서브메뉴) */
+.settings-detail {
+  position: absolute;
+  min-width: 168px;
+  white-space: nowrap;
+  padding: 3px;
+  background: #19191a;
+  border: 1px solid #19191a;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  z-index: 10000; /* 메인 메뉴보다 위 */
+}
+
+.settings-detail[hidden] {
+  display: none;
+}
+
+/* 서브메뉴 항목 기본 스타일 (공통 버튼) */
+.settings-detail button {
+  width: 100%;
+  text-align: left;
+  padding: 6px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: #a9afb3;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.settings-detail button:hover {
+  background: #292a2b;
+}
+
+/* 현재 상태(선택된 옵션): 밝은 글씨 + 굵게 + 배경으로 한눈에 보이게 */
+.settings-detail button.selected {
+  color: #ffffff;
+  font-weight: 700;
+  background: #3a3c3e;
+}
+
+/* 선택된 옵션 체크 아이콘 */
+.settings-detail button.selected::after {
+  content: '\2713'; /* ✓ */
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1;
+}
